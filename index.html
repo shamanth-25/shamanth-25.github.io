@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Shamanth Chowdary | Portfolio</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- TYPED JS -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* SCROLLBAR */
+
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:linear-gradient(#38bdf8,#9333ea);
+      border-radius:20px;
+    }
+
+    /* BACKGROUND EFFECT */
+
+    body::before{
+      content:"";
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:rgba(56,189,248,0.15);
+      border-radius:50%;
+      top:-200px;
+      left:-100px;
+      filter:blur(120px);
+      z-index:-1;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:rgba(147,51,234,0.15);
+      border-radius:50%;
+      bottom:-200px;
+      right:-100px;
+      filter:blur(120px);
+      z-index:-1;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      padding:22px 8%;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      position:fixed;
+      top:0;
+      z-index:1000;
+
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(12px);
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+
+      background:linear-gradient(to right,#38bdf8,#9333ea);
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a::after{
+      content:"";
+      position:absolute;
+      width:0%;
+      height:2px;
+      background:#38bdf8;
+      left:0;
+      bottom:-6px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover::after{
+      width:100%;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      min-height:100vh;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:130px 8%;
+      gap:70px;
+    }
+
+    .hero-content{
+      flex:1;
+    }
+
+    .hero-content h3{
+      color:#94a3b8;
+      font-size:24px;
+      margin-bottom:10px;
+    }
+
+    .hero-content h1{
+      font-size:72px;
+      line-height:1.1;
+      margin-bottom:15px;
+    }
+
+    .hero-content h2{
+      color:#38bdf8;
+      font-size:32px;
+      margin-bottom:25px;
+      min-height:40px;
+    }
+
+    .hero-content p{
+      color:#cbd5e1;
+      line-height:1.9;
+      font-size:17px;
+      max-width:650px;
+      margin-bottom:35px;
+    }
+
+    /* BUTTONS */
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 32px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+    }
+
+    .primary-btn{
+      background:linear-gradient(to right,#38bdf8,#9333ea);
+      color:white;
+
+      box-shadow:0 0 25px rgba(56,189,248,0.35);
+    }
+
+    .secondary-btn{
+      border:2px solid #38bdf8;
+      color:white;
+    }
+
+    .btn:hover{
+      transform:translateY(-6px) scale(1.03);
+    }
+
+    .primary-btn:hover{
+      box-shadow:0 0 40px rgba(56,189,248,0.7);
+    }
+
+    .secondary-btn:hover{
+      background:#38bdf8;
+    }
+
+    /* PROFILE IMAGE */
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .profile-image{
+
+      width:400px;
+      height:400px;
+
+      border-radius:50%;
+
+      object-fit:cover;
+
+      border:5px solid #38bdf8;
+
+      box-shadow:
+      0 0 35px rgba(56,189,248,0.6),
+      0 0 90px rgba(147,51,234,0.4);
+
+      transition:0.5s;
+
+      animation:float 4s infinite ease-in-out;
+    }
+
+    .profile-image:hover{
+      transform:scale(1.05);
+    }
+
+    @keyframes float{
+      50%{
+        transform:translateY(-18px);
+      }
+    }
+
+    /* SECTION */
+
+    section{
+      padding:120px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:52px;
+      margin-bottom:70px;
+
+      background:linear-gradient(to right,#38bdf8,#9333ea);
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    /* ABOUT */
+
+    .about-container{
+      max-width:900px;
+      margin:auto;
+
+      text-align:center;
+
+      line-height:2;
+      font-size:18px;
+
+      color:#cbd5e1;
+
+      background:rgba(255,255,255,0.04);
+
+      padding:50px;
+
+      border-radius:30px;
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(10px);
+    }
+
+    /* SKILLS */
+
+    .skills-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:30px;
+    }
+
+    .skill-card{
+      padding:35px;
+
+      border-radius:25px;
+
+      text-align:center;
+
+      font-size:20px;
+      font-weight:600;
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      transition:0.4s;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-12px);
+
+      background:
+      linear-gradient(
+        to right,
+        rgba(56,189,248,0.25),
+        rgba(147,51,234,0.25)
+      );
+
+      box-shadow:0 0 25px rgba(56,189,248,0.25);
+    }
+
+    /* PROJECTS */
+
+    .project-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:35px;
+    }
+
+    .project-card{
+      padding:40px;
+
+      border-radius:30px;
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      transition:0.4s;
+
+      position:relative;
+      overflow:hidden;
+    }
+
+    .project-card::before{
+      content:"";
+      position:absolute;
+
+      width:100%;
+      height:5px;
+
+      background:
+      linear-gradient(to right,#38bdf8,#9333ea);
+
+      top:0;
+      left:0;
+    }
+
+    .project-card:hover{
+      transform:translateY(-12px);
+
+      box-shadow:0 0 35px rgba(56,189,248,0.25);
+    }
+
+    .project-card h3{
+      font-size:28px;
+      margin-bottom:20px;
+    }
+
+    .project-card p{
+      color:#cbd5e1;
+      line-height:1.9;
+      margin-bottom:25px;
+    }
+
+    .tags{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:30px;
+    }
+
+    .tags span{
+      padding:10px 16px;
+      border-radius:12px;
+      background:#111827;
+      font-size:14px;
+    }
+
+    .project-btn{
+      text-decoration:none;
+      color:#38bdf8;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .project-btn:hover{
+      letter-spacing:1px;
+    }
+
+    /* CERTIFICATIONS */
+
+    .cert-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:30px;
+    }
+
+    .cert-card{
+      padding:35px;
+
+      border-radius:25px;
+
+      text-align:center;
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      transition:0.4s;
+    }
+
+    .cert-card:hover{
+      transform:scale(1.05);
+
+      background:
+      linear-gradient(
+        to right,
+        rgba(56,189,248,0.2),
+        rgba(147,51,234,0.2)
+      );
+    }
+
+    .cert-card h3{
+      margin-bottom:12px;
+      font-size:24px;
+    }
+
+    /* CONTACT */
+
+    .contact-container{
+      display:flex;
+      justify-content:center;
+      gap:35px;
+      flex-wrap:wrap;
+    }
+
+    .contact-container a{
+      width:80px;
+      height:80px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      border-radius:50%;
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      color:white;
+      font-size:32px;
+
+      transition:0.4s;
+    }
+
+    .contact-container a:hover{
+      transform:translateY(-10px) scale(1.08);
+
+      background:
+      linear-gradient(to right,#38bdf8,#9333ea);
+
+      box-shadow:0 0 30px rgba(56,189,248,0.4);
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:35px;
+      text-align:center;
+
+      color:#94a3b8;
+
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:950px){
+
+      nav ul{
+        display:none;
+      }
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-content h1{
+        font-size:52px;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      .profile-image{
+        width:280px;
+        height:280px;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero-content h1{
+        font-size:40px;
+      }
+
+      .hero-content h2{
+        font-size:24px;
+      }
+
+      .section-title{
+        font-size:40px;
+      }
+
+      .about-container{
+        padding:35px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">Shamanth.</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h3>Hello, I'm</h3>
+
+      <h1>Venigalla Shamanth Chowdary</h1>
+
+      <h2>
+        <span class="typing"></span>
+      </h2>
+
+      <p>
+        Passionate Data Science student focused on
+        Machine Learning, Deep Learning, NLP,
+        forecasting systems, and AI-powered applications.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#projects" class="btn primary-btn">
+          View Projects
+        </a>
+
+        <!-- DOWNLOAD RESUME -->
+
+        <a href="resume.pdf"
+           download
+           class="btn secondary-btn">
+
+          Download Resume
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- PROFILE IMAGE -->
+
+    <div class="hero-image">
+
+      <img src="profile.jpeg"
+           alt="Shamanth Profile"
+           class="profile-image">
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-container">
+
+      <p>
+        I am a B.Tech student passionate about
+        Data Science, Machine Learning,
+        Deep Learning, NLP,
+        and AI-powered applications.
+      </p>
+
+      <br>
+
+      <p>
+        I enjoy building intelligent systems,
+        analytics dashboards,
+        forecasting models,
+        and solving real-world problems using data.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-container">
+
+      <div class="skill-card">Python</div>
+      <div class="skill-card">Machine Learning</div>
+      <div class="skill-card">Deep Learning</div>
+      <div class="skill-card">NLP</div>
+      <div class="skill-card">Flask</div>
+      <div class="skill-card">Streamlit</div>
+      <div class="skill-card">NumPy</div>
+      <div class="skill-card">Pandas</div>
+      <div class="skill-card">Matplotlib</div>
+      <div class="skill-card">Tableau</div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="project-container">
+
+      <!-- PROJECT 1 -->
+
+      <div class="project-card">
+
+        <h3>ShopTrack</h3>
+
+        <p>
+          Store Sales Forecasting using Machine Learning,
+          Prophet, and XGBoost models.
+        </p>
+
+        <div class="tags">
+          <span>Python</span>
+          <span>XGBoost</span>
+          <span>Forecasting</span>
+        </div>
+
+        <a href="https://github.com/shamanth-25/Shop-Track"
+           target="_blank"
+           class="project-btn">
+
+           Open GitHub →
+
+        </a>
+
+      </div>
+
+      <!-- PROJECT 2 -->
+
+      <div class="project-card">
+
+        <h3>Economic Freedom Analysis</h3>
+
+        <p>
+          Interactive Tableau dashboard analyzing
+          global economic indicators and prosperity trends.
+        </p>
+
+        <div class="tags">
+          <span>Tableau</span>
+          <span>Analytics</span>
+          <span>Visualization</span>
+        </div>
+
+        <a href="https://github.com/shamanth-25/Measuring-the-Pulse-of-Prosperity-An-Index-of-Economic-Freedom-Analysis"
+           target="_blank"
+           class="project-btn">
+
+           Open GitHub →
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CERTIFICATIONS -->
+
+  <section>
+
+    <h2 class="section-title">Certifications</h2>
+
+    <div class="cert-container">
+
+      <div class="cert-card">
+        <h3>NumPy</h3>
+        <p>Kaggle</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>Pandas</h3>
+        <p>Kaggle</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>Machine Learning</h3>
+        <p>Kaggle</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>Prompt Engineering</h3>
+        <p>Simplilearn</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-container">
+
+      <a href="mailto:venigallashamanthchowdary@gmail.com">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+
+      <a href="https://github.com/shamanth-25"
+         target="_blank">
+
+        <i class="fa-brands fa-github"></i>
+
+      </a>
+
+      <a href="https://www.linkedin.com/in/shamanthchowdary/"
+         target="_blank">
+
+        <i class="fa-brands fa-linkedin"></i>
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Shamanth Chowdary | Portfolio
+  </footer>
+
+  <!-- TYPING EFFECT -->
+
+  <script>
+
+    var typed = new Typed(".typing", {
+
+      strings:[
+        "Data Science Student",
+        "ML Enthusiast",
+        "Future AI Engineer",
+        "Python Developer",
+        "AI & NLP Learner"
+      ],
+
+      typeSpeed:80,
+      backSpeed:50,
+      loop:true
+
+    });
+
+  </script>
+
+</body>
+
+</html>
