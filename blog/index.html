@@ -1,0 +1,16 @@
+---
+layout: journal
+title: Shamanth’s Dev Journal
+permalink: /blog/
+---
+<p>I’m Shamanth Chowdary. I write about building web applications, working with data, and learning from projects.</p>
+
+<h2>Latest posts</h2>
+<ul class="posts">
+  {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %B %Y" }}</time>
+    </li>
+  {% endfor %}
+</ul>
