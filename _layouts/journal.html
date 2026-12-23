@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% unless page.url == "/blog/" %} | Shamanth’s Dev Journal{% endunless %}</title>
+  <link rel="stylesheet" href="{{ '/blog/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}">Portfolio</a>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="https://github.com/shamanth-25">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.date %}
+      <p class="date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time></p>
+    {% endif %}
+    {{ content }}
+  </main>
+</body>
+</html>
