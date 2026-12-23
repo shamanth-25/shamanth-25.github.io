@@ -59,6 +59,14 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacin
 .about p + p { margin-top: 13px; }
 .about p { color: var(--secondary); }
 .about h2 { margin-top: 8px; }
+.detail-list { margin: 12px 0 16px; padding-left: 1.25rem; color: var(--secondary); }
+.detail-list li + li { margin-top: 5px; }
+.profile-list { margin: 0; }
+.profile-list > div + div { margin-top: 22px; }
+.profile-list dt { color: var(--ink); font-weight: 720; }
+.profile-list dd { margin: 4px 0 0; color: var(--secondary); }
+.experience-entry + .experience-entry { margin-top: 25px; }
+.experience-entry h3 { margin-bottom: 8px; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 35px; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
 .footer-inner h2 { font-size: clamp(2rem, 4vw, 3rem); }
@@ -85,6 +93,8 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacin
     <a class="brand" href="#home"><span class="mark" aria-hidden="true">SC</span> Shamanth Chowdary</a>
     <div class="nav-links">
       <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
       <a href="#about">About</a>
       <a href="https://shamanth-25.github.io/blog/">Blog</a>
       <a href="#contact">Contact</a>
@@ -111,21 +121,64 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacin
         <article class="card">
           <h3>SafePath Hyderabad</h3>
           <p>My team built a route planner for Hyderabad. It compares routes using nearby streetlights, hospitals, and police stations mapped in OpenStreetMap.</p>
+          <ul class="detail-list">
+            <li>Used OpenRouteService for candidate routes and FastAPI to serve route comparisons to the React map.</li>
+            <li>Accounted for gaps in map data when interpreting safety signals. Missing streetlight records can reflect incomplete mapping.</li>
+          </ul>
           <ul class="stack" aria-label="Technologies"><li>React</li><li>FastAPI</li><li>Leaflet</li><li>OpenStreetMap</li></ul>
           <div class="card-links"><a href="https://github.com/shamanth-25/Safe_Route">Source code</a><a href="https://shamanth-25.github.io/blog/2026/12/23/building-safepath-hyderabad/">Project write-up</a></div>
         </article>
         <article class="card">
           <h3>Telugu ASR</h3>
           <p>I prepared Telugu recordings and transcripts, then fine-tuned Gonthuka to transcribe the audio. I used word error rate to measure its transcription accuracy.</p>
+          <ul class="detail-list">
+            <li>Paired recordings with Telugu transcripts and prepared training and evaluation splits.</li>
+            <li>Published the fine-tuned Gonthuka checkpoint on Hugging Face.</li>
+          </ul>
           <ul class="stack" aria-label="Technologies"><li>Python</li><li>Wav2Vec2</li><li>Hugging Face</li></ul>
           <div class="card-links"><a href="https://huggingface.co/ShamanthChowdary/Swecha_Gonthuka_ASR_Finetuned">Model on Hugging Face</a></div>
         </article>
         <article class="card">
           <h3>PharmaResQ</h3>
           <p>At SAP HackFest, my team built a prototype for temperature excursions in medicine shipments. It checks transport and storage options and sends a proposed recovery action for human review.</p>
+          <ul class="detail-list">
+            <li>Built the prototype around shipment telemetry, stock, vehicle availability, and cold-storage capacity.</li>
+            <li>Used SAP CAP services to expose the shipment and recovery data to the dashboard.</li>
+          </ul>
           <ul class="stack" aria-label="Technologies"><li>SAP CAP</li><li>Node.js</li><li>SQLite</li></ul>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="about" id="experience">
+    <div class="wrap about-grid">
+      <h2>Experience</h2>
+      <div>
+        <article class="experience-entry">
+          <h3>Viswam AI · Intern</h3>
+          <ul class="detail-list">
+            <li>Collected and prepared Telugu speech recordings and transcripts for automatic speech recognition.</li>
+            <li>Contributed to a retrieval-based question-answering system over Telugu books and guided interns on data preparation tasks.</li>
+          </ul>
+        </article>
+        <article class="experience-entry">
+          <h3>IEEE Information Theory Society · Vice Chair</h3>
+          <p>Student leadership role in the RGMCET Student Branch.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="skills">
+    <div class="wrap about-grid">
+      <h2>Skills</h2>
+      <dl class="profile-list">
+        <div><dt>Full-stack development</dt><dd>Java, Spring Boot, React, JavaScript, REST APIs</dd></div>
+        <div><dt>Backend and databases</dt><dd>Python, FastAPI, PostgreSQL, MariaDB, SQLite</dd></div>
+        <div><dt>Applied AI</dt><dd>Speech recognition, Wav2Vec2, Hugging Face, retrieval-augmented generation</dd></div>
+        <div><dt>Development tools</dt><dd>Git, GitHub, Docker</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -134,7 +187,8 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacin
       <div><h2>About me</h2></div>
       <div>
         <p>I study CSE (Data Science) at Rajeev Gandhi Memorial College of Engineering and Technology.</p>
-        <p>At Viswam AI, I contributed to Telugu speech data preparation and a retrieval-based question-answering system for Telugu books. I also write about my projects in <a href="https://shamanth-25.github.io/blog/">my Dev Journal</a>.</p>
+        <p>I’m interested in Java and React roles where I can work across the API, database, and user interface. I write about what I build and the decisions behind it in <a href="https://shamanth-25.github.io/blog/">my Dev Journal</a>.</p>
+        <p>I’ve also completed Juniper Networking Cloud through AICTE Eduskills and earned the Snowflake University Platform Skills Badge.</p>
       </div>
     </div>
   </section>
