@@ -1,871 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Shamanth Chowdary | Portfolio</title>
-
-  <!-- FONT AWESOME -->
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- GOOGLE FONT -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- TYPED JS -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-
-  <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      scroll-behavior:smooth;
-      font-family:'Poppins',sans-serif;
-    }
-
-    body{
-      background:#050816;
-      color:white;
-      overflow-x:hidden;
-    }
-
-    /* SCROLLBAR */
-
-    ::-webkit-scrollbar{
-      width:8px;
-    }
-
-    ::-webkit-scrollbar-thumb{
-      background:linear-gradient(#38bdf8,#9333ea);
-      border-radius:20px;
-    }
-
-    /* BACKGROUND EFFECT */
-
-    body::before{
-      content:"";
-      position:fixed;
-      width:500px;
-      height:500px;
-      background:rgba(56,189,248,0.15);
-      border-radius:50%;
-      top:-200px;
-      left:-100px;
-      filter:blur(120px);
-      z-index:-1;
-    }
-
-    body::after{
-      content:"";
-      position:fixed;
-      width:500px;
-      height:500px;
-      background:rgba(147,51,234,0.15);
-      border-radius:50%;
-      bottom:-200px;
-      right:-100px;
-      filter:blur(120px);
-      z-index:-1;
-    }
-
-    /* NAVBAR */
-
-    nav{
-      width:100%;
-      padding:22px 8%;
-
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-
-      position:fixed;
-      top:0;
-      z-index:1000;
-
-      background:rgba(255,255,255,0.05);
-      backdrop-filter:blur(12px);
-
-      border-bottom:1px solid rgba(255,255,255,0.08);
-    }
-
-    .logo{
-      font-size:32px;
-      font-weight:700;
-
-      background:linear-gradient(to right,#38bdf8,#9333ea);
-
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-
-    nav ul{
-      display:flex;
-      list-style:none;
-      gap:35px;
-    }
-
-    nav ul li a{
-      text-decoration:none;
-      color:white;
-      font-weight:500;
-      transition:0.3s;
-      position:relative;
-    }
-
-    nav ul li a::after{
-      content:"";
-      position:absolute;
-      width:0%;
-      height:2px;
-      background:#38bdf8;
-      left:0;
-      bottom:-6px;
-      transition:0.3s;
-    }
-
-    nav ul li a:hover::after{
-      width:100%;
-    }
-
-    nav ul li a:hover{
-      color:#38bdf8;
-    }
-
-    /* HERO SECTION */
-
-    .hero{
-      min-height:100vh;
-
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-
-      padding:130px 8%;
-      gap:70px;
-    }
-
-    .hero-content{
-      flex:1;
-    }
-
-    .hero-content h3{
-      color:#94a3b8;
-      font-size:24px;
-      margin-bottom:10px;
-    }
-
-    .hero-content h1{
-      font-size:72px;
-      line-height:1.1;
-      margin-bottom:15px;
-    }
-
-    .hero-content h2{
-      color:#38bdf8;
-      font-size:32px;
-      margin-bottom:25px;
-      min-height:40px;
-    }
-
-    .hero-content p{
-      color:#cbd5e1;
-      line-height:1.9;
-      font-size:17px;
-      max-width:650px;
-      margin-bottom:35px;
-    }
-
-    /* BUTTONS */
-
-    .hero-buttons{
-      display:flex;
-      gap:20px;
-      flex-wrap:wrap;
-    }
-
-    .btn{
-      padding:15px 32px;
-      border-radius:14px;
-      text-decoration:none;
-      font-weight:600;
-      transition:0.4s;
-    }
-
-    .primary-btn{
-      background:linear-gradient(to right,#38bdf8,#9333ea);
-      color:white;
-
-      box-shadow:0 0 25px rgba(56,189,248,0.35);
-    }
-
-    .secondary-btn{
-      border:2px solid #38bdf8;
-      color:white;
-    }
-
-    .btn:hover{
-      transform:translateY(-6px) scale(1.03);
-    }
-
-    .primary-btn:hover{
-      box-shadow:0 0 40px rgba(56,189,248,0.7);
-    }
-
-    .secondary-btn:hover{
-      background:#38bdf8;
-    }
-
-    /* PROFILE IMAGE */
-
-    .hero-image{
-      flex:1;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-    }
-
-    .profile-image{
-
-      width:400px;
-      height:400px;
-
-      border-radius:50%;
-
-      object-fit:cover;
-
-      border:5px solid #38bdf8;
-
-      box-shadow:
-      0 0 35px rgba(56,189,248,0.6),
-      0 0 90px rgba(147,51,234,0.4);
-
-      transition:0.5s;
-
-      animation:float 4s infinite ease-in-out;
-    }
-
-    .profile-image:hover{
-      transform:scale(1.05);
-    }
-
-    @keyframes float{
-      50%{
-        transform:translateY(-18px);
-      }
-    }
-
-    /* SECTION */
-
-    section{
-      padding:120px 8%;
-    }
-
-    .section-title{
-      text-align:center;
-      font-size:52px;
-      margin-bottom:70px;
-
-      background:linear-gradient(to right,#38bdf8,#9333ea);
-
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-
-    /* ABOUT */
-
-    .about-container{
-      max-width:900px;
-      margin:auto;
-
-      text-align:center;
-
-      line-height:2;
-      font-size:18px;
-
-      color:#cbd5e1;
-
-      background:rgba(255,255,255,0.04);
-
-      padding:50px;
-
-      border-radius:30px;
-
-      border:1px solid rgba(255,255,255,0.08);
-
-      backdrop-filter:blur(10px);
-    }
-
-    /* SKILLS */
-
-    .skills-container{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-      gap:30px;
-    }
-
-    .skill-card{
-      padding:35px;
-
-      border-radius:25px;
-
-      text-align:center;
-
-      font-size:20px;
-      font-weight:600;
-
-      background:rgba(255,255,255,0.05);
-
-      border:1px solid rgba(255,255,255,0.08);
-
-      transition:0.4s;
-    }
-
-    .skill-card:hover{
-      transform:translateY(-12px);
-
-      background:
-      linear-gradient(
-        to right,
-        rgba(56,189,248,0.25),
-        rgba(147,51,234,0.25)
-      );
-
-      box-shadow:0 0 25px rgba(56,189,248,0.25);
-    }
-
-    /* PROJECTS */
-
-    .project-container{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
-      gap:35px;
-    }
-
-    .project-card{
-      padding:40px;
-
-      border-radius:30px;
-
-      background:rgba(255,255,255,0.05);
-
-      border:1px solid rgba(255,255,255,0.08);
-
-      transition:0.4s;
-
-      position:relative;
-      overflow:hidden;
-    }
-
-    .project-card::before{
-      content:"";
-      position:absolute;
-
-      width:100%;
-      height:5px;
-
-      background:
-      linear-gradient(to right,#38bdf8,#9333ea);
-
-      top:0;
-      left:0;
-    }
-
-    .project-card:hover{
-      transform:translateY(-12px);
-
-      box-shadow:0 0 35px rgba(56,189,248,0.25);
-    }
-
-    .project-card h3{
-      font-size:28px;
-      margin-bottom:20px;
-    }
-
-    .project-card p{
-      color:#cbd5e1;
-      line-height:1.9;
-      margin-bottom:25px;
-    }
-
-    .tags{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-bottom:30px;
-    }
-
-    .tags span{
-      padding:10px 16px;
-      border-radius:12px;
-      background:#111827;
-      font-size:14px;
-    }
-
-    .project-btn{
-      text-decoration:none;
-      color:#38bdf8;
-      font-weight:600;
-      transition:0.3s;
-    }
-
-    .project-btn:hover{
-      letter-spacing:1px;
-    }
-
-    /* CERTIFICATIONS */
-
-    .cert-container{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-      gap:30px;
-    }
-
-    .cert-card{
-      padding:35px;
-
-      border-radius:25px;
-
-      text-align:center;
-
-      background:rgba(255,255,255,0.05);
-
-      border:1px solid rgba(255,255,255,0.08);
-
-      transition:0.4s;
-    }
-
-    .cert-card:hover{
-      transform:scale(1.05);
-
-      background:
-      linear-gradient(
-        to right,
-        rgba(56,189,248,0.2),
-        rgba(147,51,234,0.2)
-      );
-    }
-
-    .cert-card h3{
-      margin-bottom:12px;
-      font-size:24px;
-    }
-
-    /* CONTACT */
-
-    .contact-container{
-      display:flex;
-      justify-content:center;
-      gap:35px;
-      flex-wrap:wrap;
-    }
-
-    .contact-container a{
-      width:80px;
-      height:80px;
-
-      display:flex;
-      justify-content:center;
-      align-items:center;
-
-      border-radius:50%;
-
-      background:rgba(255,255,255,0.05);
-
-      border:1px solid rgba(255,255,255,0.08);
-
-      color:white;
-      font-size:32px;
-
-      transition:0.4s;
-    }
-
-    .contact-container a:hover{
-      transform:translateY(-10px) scale(1.08);
-
-      background:
-      linear-gradient(to right,#38bdf8,#9333ea);
-
-      box-shadow:0 0 30px rgba(56,189,248,0.4);
-    }
-
-    /* FOOTER */
-
-    footer{
-      padding:35px;
-      text-align:center;
-
-      color:#94a3b8;
-
-      border-top:1px solid rgba(255,255,255,0.08);
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width:950px){
-
-      nav ul{
-        display:none;
-      }
-
-      .hero{
-        flex-direction:column;
-        text-align:center;
-      }
-
-      .hero-content h1{
-        font-size:52px;
-      }
-
-      .hero-buttons{
-        justify-content:center;
-      }
-
-      .profile-image{
-        width:280px;
-        height:280px;
-      }
-    }
-
-    @media(max-width:600px){
-
-      .hero-content h1{
-        font-size:40px;
-      }
-
-      .hero-content h2{
-        font-size:24px;
-      }
-
-      .section-title{
-        font-size:40px;
-      }
-
-      .about-container{
-        padding:35px;
-      }
-    }
-
-  </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Venigalla Shamanth Chowdary’s portfolio featuring Java, React, and applied AI projects.">
+<title>Shamanth Chowdary · Developer Portfolio</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #faf9f5;
+  --ink: #1b2822;
+  --secondary: #4d5b51;
+  --line: #d8ddd0;
+  --green: #224a39;
+  --white: #fff;
+  font: 16px/1.6 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #487547; outline-offset: 5px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, figure { margin: 0; }
+.wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.site-nav { display: flex; justify-content: space-between; align-items: center; gap: 22px; min-height: 75px; padding-block: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; white-space: nowrap; }
+.mark { display: grid; place-items: center; width: 35px; height: 35px; background: var(--green); border-radius: 50%; color: var(--white); font-size: .7rem; letter-spacing: .04em; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 10px clamp(10px, 3vw, 29px); align-items: center; }
+.nav-links a { color: var(--secondary); text-decoration: none; font-size: .88rem; font-weight: 650; }
+.nav-links a:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); align-items: center; gap: clamp(35px, 7vw, 100px); padding-block: 62px 69px; }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+h1 { font-size: clamp(2.6rem, 6vw, 5.25rem); margin-block: 15px 23px; }
+.hero-copy { color: var(--secondary); font-size: 1.03rem; max-width: 39ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.button { min-height: 46px; padding: 10px 17px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--line); border-radius: 5px; text-decoration: none; font-size: .87rem; font-weight: 720; }
+.button:hover { border-color: var(--green); }
+.primary { background: var(--green); color: var(--white); border-color: var(--green); }
+.primary:hover { background: #316147; }
+.portrait { border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 5px; }
+.projects-section { padding-block: 58px 74px; border-top: 1px solid var(--line); }
+.section-heading { margin-bottom: 25px; }
+h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.project-list { border-block-start: 1px solid var(--line); }
+.card { padding: 22px 0; border-bottom: 1px solid var(--line); }
+h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacing: -.035em; }
+.card p { margin-top: 10px; color: var(--secondary); }
+.stack { margin: 15px 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; list-style: none; }
+.stack li { color: var(--secondary); font-size: .8rem; }
+.stack li + li::before { content: "·"; padding-inline: 4px 9px; }
+.card-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .86rem; font-weight: 700; color: var(--green); }
+.about { border-top: 1px solid var(--line); padding-block: 65px; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+.about p + p { margin-top: 13px; }
+.about p { color: var(--secondary); }
+.about h2 { margin-top: 8px; }
+.site-footer { border-top: 1px solid var(--line); padding-block: 35px; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
+.footer-inner h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 14px 20px; color: var(--green); font-size: .9rem; }
+@media (max-width: 730px) {
+  .wrap { width: min(100% - 34px, 560px); }
+  .site-nav { flex-wrap: wrap; column-gap: 16px; row-gap: 8px; }
+  .hero { grid-template-columns: 1fr; padding-block: 40px; gap: 26px; }
+  .portrait { width: min(100%, 340px); }
+  .about-grid { grid-template-columns: 1fr; }
+  .projects-section, .about { padding-block: 40px; }
+}
+</style>
 </head>
-
 <body>
-
-  <!-- NAVBAR -->
-
-  <nav>
-
-    <div class="logo">Shamanth.</div>
-
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-
+<header class="site-header">
+  <nav class="site-nav wrap" aria-label="Primary">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">SC</span> Shamanth Chowdary</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="https://shamanth-25.github.io/blog/">Blog</a>
+      <a href="#contact">Contact</a>
+    </div>
   </nav>
-
-  <!-- HERO -->
-
-  <section class="hero" id="home">
-
-    <div class="hero-content">
-
-      <h3>Hello, I'm</h3>
-
-      <h1>Venigalla Shamanth Chowdary</h1>
-
-      <h2>
-        <span class="typing"></span>
-      </h2>
-
-      <p>
-        Final-year CSE (Data Science) student at RGMCET. I build
-        web applications and work on machine learning projects, including
-        Telugu speech recognition and data-driven routing.
-      </p>
-
-      <div class="hero-buttons">
-
-        <a href="#projects" class="btn primary-btn">
-          View Projects
-        </a>
-
-        <a href="/blog/" class="btn secondary-btn">
-          Read My Dev Journal
-        </a>
-
-        <!-- DOWNLOAD RESUME -->
-
-        <a href="resume.pdf"
-           download
-           class="btn secondary-btn">
-
-          Download Resume
-
-        </a>
-
+</header>
+<main id="home">
+  <section class="hero wrap" aria-labelledby="name">
+    <div>
+      <h1 id="name">Shamanth Chowdary</h1>
+      <p class="hero-copy">I’m a final-year computer science student at RGMCET. I work with Java, Spring Boot, and React, and I’ve fine-tuned a Telugu speech recognition model.</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">View projects <span aria-hidden="true">↘</span></a>
+        <a class="button" href="https://shamanth-25.github.io/resume.pdf">View résumé <span aria-hidden="true">↗</span></a>
       </div>
-
     </div>
-
-    <!-- PROFILE IMAGE -->
-
-    <div class="hero-image">
-
-      <img src="profile.jpeg"
-           alt="Shamanth Profile"
-           class="profile-image">
-
-    </div>
-
+    <figure class="portrait"><img src="profile.jpeg" width="1024" height="1024" alt="Venigalla Shamanth Chowdary"></figure>
   </section>
 
-  <!-- ABOUT -->
-
-  <section id="about">
-
-    <h2 class="section-title">About Me</h2>
-
-    <div class="about-container">
-
-      <p>
-        I’m pursuing a B.Tech in Computer Science and Engineering
-        (Data Science) at Rajeev Gandhi Memorial College of Engineering
-        and Technology.
-      </p>
-
-      <br>
-
-      <p>
-        My projects span web development, geospatial data, and Telugu
-        speech recognition. In my internship work, I helped collect and
-        prepare Telugu speech data and contributed to a question-answering
-        system for Telugu books.
-      </p>
-
+  <section class="projects-section" id="projects">
+    <div class="wrap">
+      <h2 class="section-heading">Projects</h2>
+      <div class="project-list">
+        <article class="card">
+          <h3>SafePath Hyderabad</h3>
+          <p>My team built a route planner for Hyderabad. It compares routes using nearby streetlights, hospitals, and police stations mapped in OpenStreetMap.</p>
+          <ul class="stack" aria-label="Technologies"><li>React</li><li>FastAPI</li><li>Leaflet</li><li>OpenStreetMap</li></ul>
+          <div class="card-links"><a href="https://github.com/shamanth-25/Safe_Route">Source code ↗</a><a href="https://shamanth-25.github.io/blog/2026/12/23/building-safepath-hyderabad/">Project write-up ↗</a></div>
+        </article>
+        <article class="card">
+          <h3>Telugu ASR</h3>
+          <p>I prepared Telugu recordings and transcripts, then fine-tuned Gonthuka to transcribe the audio. I used word error rate to measure its transcription accuracy.</p>
+          <ul class="stack" aria-label="Technologies"><li>Python</li><li>Wav2Vec2</li><li>Hugging Face</li></ul>
+          <div class="card-links"><a href="https://huggingface.co/ShamanthChowdary/Swecha_Gonthuka_ASR_Finetuned">Model on Hugging Face ↗</a></div>
+        </article>
+        <article class="card">
+          <h3>PharmaResQ</h3>
+          <p>At SAP HackFest, my team built a prototype for temperature excursions in medicine shipments. It checks transport and storage options and sends a proposed recovery action for human review.</p>
+          <ul class="stack" aria-label="Technologies"><li>SAP CAP</li><li>Node.js</li><li>SQLite</li></ul>
+        </article>
+      </div>
     </div>
-
   </section>
 
-  <!-- SKILLS -->
-
-  <section id="skills">
-
-    <h2 class="section-title">Skills</h2>
-
-    <div class="skills-container">
-
-      <div class="skill-card">Python</div>
-      <div class="skill-card">Java</div>
-      <div class="skill-card">React</div>
-      <div class="skill-card">Spring Boot</div>
-      <div class="skill-card">FastAPI</div>
-      <div class="skill-card">PostgreSQL</div>
-      <div class="skill-card">Machine Learning</div>
-      <div class="skill-card">Deep Learning</div>
-      <div class="skill-card">NLP</div>
-      <div class="skill-card">Flask</div>
-      <div class="skill-card">Streamlit</div>
-      <div class="skill-card">NumPy</div>
-      <div class="skill-card">Pandas</div>
-      <div class="skill-card">Matplotlib</div>
-      <div class="skill-card">Tableau</div>
-
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div><h2>About me</h2></div>
+      <div>
+        <p>I study CSE (Data Science) at Rajeev Gandhi Memorial College of Engineering and Technology.</p>
+        <p>At Viswam AI, I contributed to Telugu speech data preparation and a retrieval-based question-answering system for Telugu books. I also write about my projects in <a href="https://shamanth-25.github.io/blog/">my Dev Journal</a>.</p>
+      </div>
     </div>
-
   </section>
-
-  <!-- PROJECTS -->
-
-  <section id="projects">
-
-    <h2 class="section-title">Projects</h2>
-
-    <div class="project-container">
-
-      <div class="project-card">
-
-        <h3>SafePath Hyderabad</h3>
-
-        <p>
-          A team-built routing prototype that compares routes in Hyderabad
-          using nearby mapped features such as streetlights, hospitals, and
-          police stations.
-        </p>
-
-        <div class="tags">
-          <span>React</span>
-          <span>FastAPI</span>
-          <span>OpenStreetMap</span>
-        </div>
-
-        <a href="https://github.com/shamanth-25/Safe_Route"
-           class="project-btn">View source →</a>
-        <a href="/blog/2026/12/23/building-safepath-hyderabad/"
-           class="project-btn">Read project write-up →</a>
-
-      </div>
-
-      <!-- PROJECT 1 -->
-
-      <div class="project-card">
-
-        <h3>ShopTrack</h3>
-
-        <p>
-          Store Sales Forecasting using Machine Learning,
-          Prophet, and XGBoost models.
-        </p>
-
-        <div class="tags">
-          <span>Python</span>
-          <span>XGBoost</span>
-          <span>Forecasting</span>
-        </div>
-
-        <a href="https://github.com/shamanth-25/Shop-Track"
-           target="_blank"
-           class="project-btn">
-
-           Open GitHub →
-
-        </a>
-
-      </div>
-
-      <!-- PROJECT 2 -->
-
-      <div class="project-card">
-
-        <h3>Economic Freedom Analysis</h3>
-
-        <p>
-          Interactive Tableau dashboard analyzing
-          global economic indicators and prosperity trends.
-        </p>
-
-        <div class="tags">
-          <span>Tableau</span>
-          <span>Analytics</span>
-          <span>Visualization</span>
-        </div>
-
-        <a href="https://github.com/shamanth-25/Measuring-the-Pulse-of-Prosperity-An-Index-of-Economic-Freedom-Analysis"
-           target="_blank"
-           class="project-btn">
-
-           Open GitHub →
-
-        </a>
-
-      </div>
-
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-inner">
+    <h2>Get in touch</h2>
+    <div class="footer-links">
+      <a href="mailto:venigallashamanthchowdary@gmail.com">Email ↗</a>
+      <a href="https://github.com/shamanth-25">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shamanthchowdary/">LinkedIn ↗</a>
     </div>
-
-  </section>
-
-  <!-- CERTIFICATIONS -->
-
-  <section>
-
-    <h2 class="section-title">Certifications</h2>
-
-    <div class="cert-container">
-
-      <div class="cert-card">
-        <h3>NumPy</h3>
-        <p>Kaggle</p>
-      </div>
-
-      <div class="cert-card">
-        <h3>Pandas</h3>
-        <p>Kaggle</p>
-      </div>
-
-      <div class="cert-card">
-        <h3>Machine Learning</h3>
-        <p>Kaggle</p>
-      </div>
-
-      <div class="cert-card">
-        <h3>Prompt Engineering</h3>
-        <p>Simplilearn</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- CONTACT -->
-
-  <section id="contact">
-
-    <h2 class="section-title">Contact</h2>
-
-    <div class="contact-container">
-
-      <a href="mailto:venigallashamanthchowdary@gmail.com">
-        <i class="fa-solid fa-envelope"></i>
-      </a>
-
-      <a href="https://github.com/shamanth-25"
-         target="_blank">
-
-        <i class="fa-brands fa-github"></i>
-
-      </a>
-
-      <a href="https://www.linkedin.com/in/shamanthchowdary/"
-         target="_blank">
-
-        <i class="fa-brands fa-linkedin"></i>
-
-      </a>
-
-    </div>
-
-  </section>
-
-  <footer>
-    © 2026 Shamanth Chowdary | Portfolio
-  </footer>
-
-  <!-- TYPING EFFECT -->
-
-  <script>
-
-    var typed = new Typed(".typing", {
-
-      strings:[
-        "Data Science Student",
-        "ML Enthusiast",
-        "Future AI Engineer",
-        "Python Developer",
-        "AI & NLP Learner"
-      ],
-
-      typeSpeed:80,
-      backSpeed:50,
-      loop:true
-
-    });
-
-  </script>
-
+  </div>
+</footer>
 </body>
-
 </html>
