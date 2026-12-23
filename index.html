@@ -55,7 +55,7 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacin
 .stack li + li::before { content: "·"; padding-inline: 4px 9px; }
 .card-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .86rem; font-weight: 700; color: var(--green); }
 .about { border-top: 1px solid var(--line); padding-block: 65px; }
-.about-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; }
 .about p + p { margin-top: 13px; }
 .about p { color: var(--secondary); }
 .about h2 { margin-top: 8px; }
@@ -95,6 +95,8 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacin
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
       <a href="#about">About</a>
       <a href="https://shamanth-25.github.io/blog/">Blog</a>
       <a href="#contact">Contact</a>
@@ -158,8 +160,9 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacin
         <article class="experience-entry">
           <h3>Viswam AI · Intern</h3>
           <ul class="detail-list">
-            <li>Collected and prepared Telugu speech recordings and transcripts for automatic speech recognition.</li>
-            <li>Contributed to a retrieval-based question-answering system over Telugu books and guided interns on data preparation tasks.</li>
+            <li>Collected Telugu speech samples, paired recordings with transcripts, and preprocessed the data for automatic speech recognition.</li>
+            <li>Helped fellow interns prepare speech data, including matching audio files with their transcripts.</li>
+            <li>Contributed to a question-answering system that retrieves relevant passages from Telugu books before generating an answer.</li>
           </ul>
         </article>
         <article class="experience-entry">
@@ -182,13 +185,47 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.15; letter-spacin
     </div>
   </section>
 
+  <section class="about" id="education">
+    <div class="wrap about-grid">
+      <h2>Education</h2>
+      <dl class="profile-list">
+        <div>
+          <dt>B.Tech in Computer Science and Engineering (Data Science)</dt>
+          <dd>Rajeev Gandhi Memorial College of Engineering and Technology, Nandyal · 2023–2027 (expected)</dd>
+        </div>
+        <div>
+          <dt>Intermediate</dt>
+          <dd>Narayana Junior College, Nandyal · 2021–2023</dd>
+        </div>
+        <div>
+          <dt>Secondary Education</dt>
+          <dd>Sree Lakshmi English Medium School, Nandyal · 2020–2021</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="about" id="certifications">
+    <div class="wrap about-grid">
+      <h2>Certifications</h2>
+      <dl class="profile-list">
+        <div>
+          <dt>Snowflake University Platform Skills Badge</dt>
+          <dd>Snowflake University · August 2026</dd>
+        </div>
+        <div>
+          <dt>Juniper Networking Cloud</dt>
+          <dd>AICTE Eduskills · Cohort 16</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
   <section class="about" id="about">
     <div class="wrap about-grid">
       <div><h2>About me</h2></div>
       <div>
-        <p>I study CSE (Data Science) at Rajeev Gandhi Memorial College of Engineering and Technology.</p>
         <p>I’m interested in Java and React roles where I can work across the API, database, and user interface. I write about what I build and the decisions behind it in <a href="https://shamanth-25.github.io/blog/">my Dev Journal</a>.</p>
-        <p>I’ve also completed Juniper Networking Cloud through AICTE Eduskills and earned the Snowflake University Platform Skills Badge.</p>
       </div>
     </div>
   </section>
