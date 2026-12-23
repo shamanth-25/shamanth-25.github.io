@@ -1,0 +1,4 @@
+url: "https://shamanth-25.github.io"
+baseurl: ""
+timezone: Asia/Kolkata
+permalink: /blog/:year/:month/:day/:title/
